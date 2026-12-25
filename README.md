@@ -2,14 +2,14 @@
 
 | Command | What it does |
 | --- | --- |
-| `r!help` | Shows the command list (needs **Attach Files**) |
-| `r!join` | Joins your voice channel |
-| `r!p <song name, or a SoundCloud, YouTube or Spotify track link>` | Plays it, or adds it to the queue if a song is playing |
-| `r!s` | Skips to the next song |
-| `r!stop` | Stops the music and clears the queue, without leaving |
-| `r!l` | Leaves the voice channel and clears the queue |
-| `r!auto` | Turns autoplay of related songs on or off |
-| `r!247` | Turns 24/7 on or off |
+| `3!help` | Shows the command list (needs **Attach Files**) |
+| `3!join` | Joins your voice channel |
+| `3!p <song name, or a SoundCloud, YouTube or Spotify track link>` | Plays it, or adds it to the queue if a song is playing |
+| `3!s` | Skips to the next song |
+| `3!stop` | Stops the music and clears the queue, without leaving |
+| `3!l` | Leaves the voice channel and clears the queue |
+| `3!auto` | Turns autoplay of related songs on or off |
+| `3!247` | Turns 24/7 on or off |
 
 The bot posts in the chat of its voice channel when a song finishes, autoplay picks or fails, or it leaves or is
 disconnected. Replies to commands go there too, all as embeds, so the bot needs **Embed Links**.

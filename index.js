@@ -10,8 +10,8 @@ const {
 } = require('@discordjs/voice');
 const { findTrack, findRelated, openAudio } = require('./music');
 
-const PREFIX = 'r!';
-// The command list shown by r!help.
+const PREFIX = '3!';
+// The command list shown by 3!help.
 const HELP = {
   embeds: [{ image: { url: 'attachment://help.jpg' }, color: 0x5865f2 }],
   files: [`${__dirname}/help.jpg`]
@@ -39,11 +39,11 @@ function getSession(guildId) {
       player: createAudioPlayer(),
       audio: null,
       queue: [],
-      loading: 0, // r!p songs still being looked up
+      loading: 0, // 3!p songs still being looked up
       adding: Promise.resolve(), // keeps looked-up songs in the order they were asked for
       picking: false, // autoplay is looking for a song
       skipped: false,
-      stops: 0, // counts r!stop, so songs asked for before it are dropped
+      stops: 0, // counts 3!stop, so songs asked for before it are dropped
       autoplay: false,
       stay: false, // 24/7
       track: null, // last track started, which autoplay follows on from
@@ -223,7 +223,7 @@ async function join(message) {
   try {
     const connection = connect(channel);
     await entersState(connection, VoiceConnectionStatus.Ready, 20_000);
-    if (sessions.get(message.guild.id) !== session) return null; // r!l while connecting
+    if (sessions.get(message.guild.id) !== session) return null; // 3!l while connecting
     connection.subscribe(session.player);
     if (session.player.state.status === AudioPlayerStatus.Idle) waitThenLeave(session);
     return session;
@@ -236,7 +236,7 @@ async function join(message) {
 }
 
 async function play(message, input) {
-  if (!input) return reply(message, 'Type `r!p` followed by a song name or a SoundCloud, YouTube or Spotify link.');
+  if (!input) return reply(message, 'Type `3!p` followed by a song name or a SoundCloud, YouTube or Spotify link.');
 
   const session = await join(message);
   if (!session) return;
@@ -257,7 +257,7 @@ async function addTrack(session, message, lookup, stops) {
     console.error('Play failed:', err.message);
   }
   session.loading--;
-  if (sessions.get(session.guildId) !== session) return; // r!l while looking up
+  if (sessions.get(session.guildId) !== session) return; // 3!l while looking up
 
   const idle = session.player.state.status === AudioPlayerStatus.Idle;
   if (stops !== session.stops) {
